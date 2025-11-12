@@ -1,0 +1,1056 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #aa9479;
+  --color-secondary: #2c2c2c;
+  --color-accent: #b8935e;
+  --color-background: #ffffff;
+  --color-background-alt: #fafafa;
+  --color-text: #1a1a1a;
+  --color-text-light: #6b6b6b;
+  --color-white: #ffffff;
+  --color-border: #e5e5e5;
+  --font-serif: "Georgia", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --transition: all 0.3s ease;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+  /* Prevent mobile zoom on input focus */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  /* Added smooth transition */
+  transition: var(--transition);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+  /* Added smooth transition */
+  transition: var(--transition);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  /* Added padding for better click area on mobile */
+  padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+  /* Added transform for smooth hover effect */
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 5px;
+  /* Added padding for better touch target on mobile */
+  padding: 0.5rem;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-primary);
+  transition: var(--transition);
+}
+
+/* FIX: replacement for background-attachment: fixed */
+.fixed-bg {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  z-index: -1; /* za całą treścią strony */
+  background-image: url("https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1674");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  pointer-events: none; /* nie blokuje klikania */
+  will-change: transform; /* hint dla przeglądarki */
+}
+
+/* Hide fixed-bg completely on mobile to prevent gray screen */
+@media (max-width: 768px) {
+  .fixed-bg {
+    display: none;
+  }
+}
+
+/* Hero Section */
+.hero {
+  /* Remove duplicate background declaration */
+  background-image: none;
+  background-color: transparent;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+  /* Added animation */
+  animation: fadeInUp 1s ease;
+}
+
+/* Added fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 1.2;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--color-white);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  /* Added active state for mobile tap feedback */
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(201, 169, 97, 0.3);
+}
+
+/* Section Styles */
+section {
+  padding: 6rem 0;
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Services Section */
+.services {
+  background-color: var(--color-background-alt);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.service-card {
+  background-color: var(--color-white);
+  padding: 2.5rem 2rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  /* Added cursor pointer for better UX */
+  cursor: pointer;
+  /* Added flex layout to ensure consistent card heights and price positioning */
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Added active state for mobile tap feedback */
+.service-card:active {
+  transform: translateY(-2px);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  /* Added transition */
+  transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.1);
+}
+
+.service-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.service-card p {
+  color: var(--color-text-light);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  /* Added flex-grow to push price to bottom */
+  flex-grow: 1;
+}
+
+.price {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: var(--transition);
+  /* Ensure price stays at bottom */
+  margin-top: auto;
+}
+
+/* Gallery Section */
+.gallery {
+  background-color: var(--color-background);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  aspect-ratio: 1;
+  cursor: pointer;
+  /* Added box shadow transition */
+  transition: var(--transition);
+}
+
+.gallery-item:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Added active state for mobile */
+.gallery-item:active {
+  transform: scale(0.98);
+}
+
+/* Booking Section */
+.booking {
+  background-color: var(--color-background-alt);
+}
+
+.booking-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.booking-info {
+  background-color: var(--color-white);
+  padding: 2.5rem;
+  border-radius: 15px;
+  border: 1px solid var(--color-border);
+}
+
+.booking-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--color-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.hours-list {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.hours-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Added transition */
+  transition: var(--transition);
+}
+
+.hours-list li:hover {
+  background-color: var(--color-background-alt);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  border-radius: 8px;
+}
+
+.hours-list li:last-child {
+  border-bottom: none;
+}
+
+.hours-list span {
+  color: var(--color-text-light);
+}
+
+.hours-list strong {
+  color: var(--color-primary);
+}
+
+.calendar-legend {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  /* Added max-width and proper containment for mobile */
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.calendar-legend h4 {
+  font-size: 1rem;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  /* Added flex-wrap to prevent overflow on mobile */
+  flex-wrap: wrap;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+.legend-color.available {
+  background-color: #07950cab;
+}
+
+.legend-color.booked {
+  background-color: #d0112e91;
+}
+
+.legend-color.blocked {
+  background-color: #d0112e91;
+}
+
+.calendar-container {
+  margin: 1.5rem 0;
+  background-color: var(--color-background-alt);
+  padding: 1.5rem;
+  border-radius: 10px;
+  /* Added max-width and proper containment for mobile */
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.calendar-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.calendar-nav {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: var(--transition);
+  /* Added border radius for better mobile touch */
+  border-radius: 8px;
+}
+
+.calendar-nav:hover {
+  color: var(--color-accent);
+  background-color: rgba(201, 169, 97, 0.1);
+}
+
+/* Added active state for mobile */
+.calendar-nav:active {
+  transform: scale(0.9);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  /* Added max-width and proper containment for mobile */
+  max-width: 100%;
+  width: 100%;
+}
+
+.calendar-day-header {
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-text-light);
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+  background-color: var(--color-white);
+  /* Added better touch feedback */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calendar-day.other-month {
+  color: var(--color-text-light);
+  opacity: 0.4;
+}
+
+.calendar-day.closed {
+  background-color: #9e9e9e;
+  color: var(--color-white);
+  cursor: not-allowed;
+}
+
+.calendar-day.blocked {
+  background-color: #d0112e91;
+  color: var(--color-white);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.calendar-day.available {
+  background-color: #3a863db4;
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.calendar-day.available:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+  background-color: #105c11ce;
+}
+
+/* Added active state for mobile */
+.calendar-day.available:active {
+  transform: scale(0.95);
+}
+
+.calendar-day.selected {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  font-weight: 600;
+  /* Added animation */
+  animation: pulse 0.3s ease;
+}
+
+/* Added pulse animation for selected day */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.calendar-day.today {
+  border-color: var(--color-accent);
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.time-slots-placeholder {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--color-text-light);
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+.time-slot {
+  padding: 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--color-white);
+  font-size: 0.9rem;
+  /* Added better touch feedback */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.time-slot:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Added active state for mobile */
+.time-slot:active {
+  transform: scale(0.95);
+}
+
+.time-slot.selected {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  border-color: var(--color-primary);
+  font-weight: 600;
+  /* Added animation */
+  animation: pulse 0.3s ease;
+}
+
+.time-slot.booked {
+  background-color: #cd1732da;
+  color: black;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Contact Section */
+.contact {
+  background-color: var(--color-background);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+  color: var(--color-text-light);
+  line-height: 1.8;
+}
+
+.contact-item a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+  color: var(--color-accent);
+}
+
+.map-container {
+  margin-top: 3rem;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background-color: var(--color-white);
+  margin: 10% auto;
+  padding: 3rem;
+  border-radius: 15px;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  font-family: var(--font-serif);
+  color: var(--color-secondary);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.close {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: var(--transition);
+  /* Added padding for better touch target */
+  padding: 0.5rem;
+}
+
+.close:hover {
+  color: var(--color-primary);
+  transform: rotate(90deg);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  font-family: var(--font-serif);
+  margin-bottom: 1rem;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+  color: var(--color-white);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.footer-section a:hover {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.footer-admin-link {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  color: var(--color-white);
+  text-decoration: none;
+  opacity: 0.2;
+  font-size: 0.7rem;
+  transition: var(--transition);
+  background-color: var(--color-secondary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  z-index: 100;
+}
+
+.footer-admin-link:hover {
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    flex-direction: column;
+    padding: 2rem;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    display: none;
+    z-index: 999;
+    /* Added animation for mobile menu */
+    animation: slideDown 0.3s ease;
+  }
+
+  /* Added slide down animation */
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Ensure hero background image is visible on mobile */
+  .hero {
+    min-height: 100vh;
+    padding: 6rem 1rem 2rem;
+    background-image: url("Interior-Photo-2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+  }
+
+  /* Make booking section single column on mobile, matching contact section */
+  .booking-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Make contact section single column on mobile */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .booking-info,
+  .booking-form,
+  .contact-form {
+    /* Ensure proper centering and width on mobile */
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Added mobile-specific calendar fixes */
+  .calendar-container {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .calendar-grid {
+    gap: 0.25rem;
+  }
+
+  .calendar-day {
+    font-size: 0.75rem;
+    min-width: 0;
+  }
+
+  .calendar-day-header {
+    font-size: 0.7rem;
+    padding: 0.25rem;
+  }
+
+  .calendar-legend {
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+
+  .legend-item {
+    font-size: 0.85rem;
+  }
+
+  .legend-color {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ensure hero background on very small screens */
+  .hero {
+    min-height: 100vh;
+    padding: 5rem 1rem 1.5rem;
+    background-image: url("Interior-Photo-2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    background-repeat: no-repeat;
+  }
+
+  .logo-img {
+    height: 60px;
+  }
+
+  /* Smaller min-height for service cards on very small screens */
+  .service-card {
+    min-height: 260px;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+
+  .booking-info,
+  .booking-form,
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  /* Added extra small screen calendar fixes */
+  .calendar-container {
+    padding: 0.75rem;
+  }
+
+  .calendar-grid {
+    gap: 0.15rem;
+  }
+
+  .calendar-day {
+    font-size: 0.7rem;
+  }
+
+  .calendar-day-header {
+    font-size: 0.65rem;
+  }
+}
+
+.booking-form,
+.contact-form {
+  background-color: var(--color-white);
+  padding: 2.5rem;
+  border-radius: 15px;
+  border: 1px solid var(--color-border);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+  background-color: var(--color-white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  /* Added box shadow for better focus indication */
+  box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
